@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DevOps Microservices Project</title>
+</head>
+
+<body style="text-align:center;font-family:Arial">
+
+<h1>Kubernetes CI/CD Microservices Project</h1>
+<h2>Frontend Application</h2>
+
+<button onclick="load()">Call Backend</button>
+<p id="result"></p>
+
+<script>
+function load() {
+    fetch("http://backend-service:5000")   // use backend-service name
+    .then(res => res.text())
+    .then(data => document.getElementById("result").innerText = data)
+    .catch(error => document.getElementById("result").innerText = "Error connecting to backend");
+}
+</script>
+
+</body>
+</html>
